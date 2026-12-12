@@ -496,3 +496,135 @@ h1 span {
     line-height: 1.5;
   }
 }
+
+/* ========================================
+   HUD DE EXPLORACIÓN
+   ======================================== */
+
+#game-hud {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  color: white;
+  pointer-events: none;
+  touch-action: none;
+  font-family: Arial, sans-serif;
+}
+
+#game-hud.active {
+  display: block;
+}
+
+.game-hud-top {
+  position: absolute;
+  top: 15px;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-location {
+  background: rgba(0,0,0,.7);
+  padding: 10px;
+  border-left: 2px solid #a83232;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+#exit-game-button {
+  pointer-events: auto;
+  background: #260d0d;
+  color: white;
+  border: 1px solid #a43b3b;
+  padding: 10px 15px;
+}
+
+.game-hint {
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.6);
+  padding: 8px;
+  font-size: 11px;
+}
+
+.mobile-joystick {
+  display: none;
+  position: absolute;
+  left: 22px;
+  bottom: 25px;
+  width: 125px;
+  height: 125px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joystick-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(180,180,180,.15);
+  border: 2px solid rgba(255,255,255,.4);
+}
+
+.joystick-knob {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  top: 50%;
+  left: 50%;
+  margin: -23px;
+  border-radius: 50%;
+  background: rgba(200,200,200,.6);
+  border: 2px solid white;
+}
+
+.look-zone {
+  display: none;
+  position: absolute;
+  top: 100px;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.desktop-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.6);
+  padding: 8px;
+  font-size: 10px;
+}
+
+@media (pointer: coarse) {
+  .mobile-joystick,
+  .look-zone {
+    display: block;
+  }
+
+  .desktop-hint {
+    display: none;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .mobile-joystick {
+    width: 105px;
+    height: 105px;
+    bottom: 12px;
+    left: 15px;
+  }
+
+  .look-zone {
+    top: 70px;
+  }
+}
+
