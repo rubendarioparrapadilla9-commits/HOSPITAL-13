@@ -421,3 +421,88 @@ document.getElementById("close-panel")
   });
 
 console.log("INFINITE HOSPITAL 3D MENU READY");
+// ========================================
+// PANTALLA COMPLETA Y ORIENTACIÓN
+// ========================================
+
+const fullscreenButton =
+  document.getElementById("fullscreen-button");
+
+const screenMessage =
+  document.getElementById("screen-message");
+
+function showScreenMessage(message) {
+  screenMessage.textContent = message;
+  screenMessage.classList.add("visible");
+
+  setTimeout(() => {
+    screenMessage.classList.remove("visible");
+  }, 3500);
+}
+
+fullscreenButton.addEventListener("click", async () => {
+
+  if (!document.fullscreenElement) {
+
+    try {
+
+      if (!document.documentElement.requestFullscreen) {
+        showScreenMessage(
+          "Tu navegador no permite pantalla completa. Gira el celular manualmente."
+        );
+        return;
+      }
+
+      await document.documentElement.requestFullscreen();
+
+      if (screen.orientation &&
+          screen.orientation.lock) {
+
+        try {
+          await screen.orientation.lock("landscape");
+        } catch (error) {
+          showScreenMessage(
+            "Gira tu celular horizontalmente para jugar."
+          );
+        }
+
+      } else {
+        showScreenMessage(
+          "Gira tu celular horizontalmente para jugar."
+        );
+      }
+
+    } catch (error) {
+      showScreenMessage(
+        "No se pudo activar la pantalla completa."
+      );
+    }
+
+  } else {
+
+    try {
+      await document.exitFullscreen();
+
+      if (screen.orientation &&
+          screen.orientation.unlock) {
+        screen.orientation.unlock();
+      }
+
+    } catch (error) {
+      showScreenMessage(
+        "No se pudo salir de pantalla completa."
+      );
+    }
+
+  }
+
+});
+
+document.addEventListener("fullscreenchange", () => {
+
+  fullscreenButton.textContent =
+    document.fullscreenElement
+      ? "✕ SALIR DE PANTALLA COMPLETA"
+      : "⛶ PANTALLA COMPLETA";
+
+});
