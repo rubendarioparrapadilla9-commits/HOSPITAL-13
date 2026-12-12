@@ -333,4 +333,51 @@ h1 span {
     margin-top: 13px;
   }
   }
-      
+  /* ========================================
+   FULLSCREEN Y MODO HORIZONTAL
+   ======================================== */
+
+.fullscreen-button {
+  position: fixed;
+  z-index: 20;
+  right: 5%;
+  bottom: 55px;
+  padding: 13px 17px;
+  background: rgba(30, 12, 12, 0.92);
+  border: 1px solid #a43b3b;
+  color: #eee;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.fullscreen-button:active {
+  background: #702020;
+}
+
+.screen-message {
+  position: fixed;
+  z-index: 30;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 15px;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  display: none;
+}
+
+.screen-message.visible {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .fullscreen-button {
+    right: 7%;
+    bottom: 48px;
+    padding: 12px;
+    font-size: 9px;
+  }
+}    
