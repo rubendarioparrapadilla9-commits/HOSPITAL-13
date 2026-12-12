@@ -574,3 +574,274 @@ document.addEventListener("fullscreenchange", () => {
       : "⛶ PANTALLA COMPLETA";
 
 });
+
+// ========================================
+// EXPLORACIÓN JUGABLE
+// ========================================
+
+const gameHud = document.createElement("div");
+
+gameHud.id = "game-hud";
+
+gameHud.innerHTML = `
+  <div class="game-hud-top">
+    <div class="game-location">
+      INFINITE HOSPITAL · EXPLORACIÓN
+    </div>
+    <button id="exit-game-button">SALIR</button>
+  </div>
+
+  <div class="game-hint">
+    Explora el hospital.
+  </div>
+
+  <div id="mobile-joystick" class="mobile-joystick">
+    <div class="joystick-base">
+      <div class="joystick-knob"></div>
+    </div>
+  </div>
+
+  <div id="look-zone" class="look-zone"></div>
+
+  <div class="desktop-hint">
+    WASD para caminar · Ratón para mirar
+  </div>
+`;
+
+document.body.appendChild(gameHud);
+
+const joystick = document.getElementById("mobile-joystick");
+const joystickKnob = joystick.querySelector(".joystick-knob");
+const lookZone = document.getElementById("look-zone");
+
+function startGame() {
+
+  gameActive = true;
+
+  panel.classList.add("hidden");
+
+  document.querySelector(".main-menu").style.display = "none";
+  document.querySelector(".top-bar").style.display = "none";
+  document.querySelector(".bottom-info").style.display = "none";
+  document.querySelector(".dark-overlay").style.display = "none";
+  document.querySelector(".scanlines").style.display = "none";
+
+  fullscreenButton.style.display = "none";
+
+  gameHud.classList.add("active");
+
+  camera.position.set(0, 1.7, 7);
+
+  playerYaw = 0;
+  playerPitch = 0;
+
+  camera.rotation.order = "YXZ";
+  camera.rotation.set(0, 0, 0);
+
+  if (window.matchMedia("(pointer:fine)").matches) {
+    renderer.domElement.requestPointerLock?.();
+  }
+}
+
+function exitGame() {
+
+  gameActive = false;
+
+  document.exitPointerLock?.();
+
+  gameHud.classList.remove("active");
+
+  document.querySelector(".main-menu").style.display = "";
+  document.querySelector(".top-bar").style.display = "";
+  document.querySelector(".bottom-info").style.display = "";
+  document.querySelector(".dark-overlay").style.display = "";
+  document.querySelector(".scanlines").style.display = "";
+
+  fullscreenButton.style.display = "";
+
+  camera.position.set(0, 1.7, 9);
+  camera.rotation.set(0, 0, 0);
+
+  moveForward = 0;
+  moveSide = 0;
+  keysDown.clear();
+}
+
+document.getElementById("exit-game-button")
+  .addEventListener("click", exitGame);
+
+// MOVIMIENTO DEL JUGADOR
+
+function updatePlayer(delta, seconds) {
+
+  const forward =
+    (keysDown.has("KeyW") || keysDown.has("ArrowUp") ? 1 : 0) -
+    (keysDown.has("KeyS") || keysDown.has("ArrowDown") ? 1 : 0) +
+    moveForward;
+
+  const side =
+    (keysDown.has("KeyD") || keysDown.has("ArrowRight") ? 1 : 0) -
+    (keysDown.has("KeyA") || keysDown.has("ArrowLeft") ? 1 : 0) +
+    moveSide;
+
+  const length = Math.hypot(forward, side);
+
+  if (length > 0) {
+
+    const f = forward / Math.max(1, length);
+    const s = side / Math.max(1, length);
+
+    const speed = 4 * delta;
+
+    const dx =
+      (Math.sin(playerYaw) * f +
+       Math.cos(playerYaw) * s) * speed;
+
+    const dz =
+      (-Math.cos(playerYaw) * f +
+       Math.sin(playerYaw) * s) * speed;
+
+    camera.position.x = THREE.MathUtils.clamp(
+      camera.position.x + dx, -4.35, 4.35
+    );
+
+    camera.position.z = THREE.MathUtils.clamp(
+      camera.position.z + dz, -96, 7.5
+    );
+  }
+
+  camera.position.y = 1.7;
+
+  camera.rotation.order = "YXZ";
+  camera.rotation.y = playerYaw;
+  camera.rotation.x = playerPitch;
+}
+
+// TECLADO
+
+window.addEventListener("keydown", event => {
+  keysDown.add(event.code);
+});
+
+window.addEventListener("keyup", event => {
+  keysDown.delete(event.code);
+});
+
+// RATÓN PARA MIRAR
+
+document.addEventListener("mousemove", event => {
+
+  if (!gameActive ||
+      document.pointerLockElement !== renderer.domElement) return;
+
+  playerYaw -= event.movementX * 0.0022;
+  playerPitch -= event.movementY * 0.002;
+
+  playerPitch = THREE.MathUtils.clamp(
+    playerPitch, -1.15, 1.15
+  );
+});
+
+renderer.domElement.addEventListener("click", () => {
+
+  if (gameActive &&
+      window.matchMedia("(pointer:fine)").matches &&
+      document.pointerLockElement !== renderer.domElement) {
+
+    renderer.domElement.requestPointerLock?.();
+  }
+
+});
+
+// JOYSTICK
+
+function updateJoystick(event) {
+
+  const rect = joystick.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  let x = event.clientX - centerX;
+  let y = event.clientY - centerY;
+
+  const max = rect.width * 0.32;
+  const distance = Math.hypot(x, y);
+
+  if (distance > max) {
+    x = x / distance * max;
+    y = y / distance * max;
+  }
+
+  joystickKnob.style.transform =
+    `translate(${x}px, ${y}px)`;
+
+  moveSide = x / max;
+  moveForward = -y / max;
+}
+
+joystick.addEventListener("pointerdown", event => {
+  joystickPointer = event.pointerId;
+  joystick.setPointerCapture(event.pointerId);
+  updateJoystick(event);
+});
+
+joystick.addEventListener("pointermove", event => {
+  if (event.pointerId === joystickPointer) {
+    updateJoystick(event);
+  }
+});
+
+function resetJoystick() {
+  joystickPointer = null;
+  moveForward = 0;
+  moveSide = 0;
+  joystickKnob.style.transform = "translate(0, 0)";
+}
+
+joystick.addEventListener("pointerup", resetJoystick);
+joystick.addEventListener("pointercancel", resetJoystick);
+
+// MIRAR CON EL DEDO
+
+lookZone.addEventListener("pointerdown", event => {
+
+  if (!gameActive) return;
+
+  lookPointer = event.pointerId;
+
+  lastLookX = event.clientX;
+  lastLookY = event.clientY;
+
+  lookZone.setPointerCapture(event.pointerId);
+});
+
+lookZone.addEventListener("pointermove", event => {
+
+  if (event.pointerId !== lookPointer) return;
+
+  const dx = event.clientX - lastLookX;
+  const dy = event.clientY - lastLookY;
+
+  lastLookX = event.clientX;
+  lastLookY = event.clientY;
+
+  playerYaw -= dx * 0.006;
+  playerPitch -= dy * 0.005;
+
+  playerPitch = THREE.MathUtils.clamp(
+    playerPitch, -1.15, 1.15
+  );
+});
+
+function stopLooking(event) {
+  if (event.pointerId === lookPointer) {
+    lookPointer = null;
+  }
+}
+
+lookZone.addEventListener("pointerup", stopLooking);
+lookZone.addEventListener("pointercancel", stopLooking);
+
+console.log("INFINITE HOSPITAL EXPLORATION READY");
+
