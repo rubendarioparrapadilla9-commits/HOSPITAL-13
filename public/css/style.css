@@ -381,3 +381,118 @@ h1 span {
     font-size: 9px;
   }
 }    
+
+/* ========================================
+   MENÚ ADAPTADO A CELULARES EN HORIZONTAL
+   ======================================== */
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+
+  .top-bar {
+    padding: 8px 3%;
+  }
+
+  .brand-small {
+    font-size: 8px;
+    gap: 7px;
+    letter-spacing: 1px;
+  }
+
+  .brand-icon {
+    padding: 5px;
+    font-size: 9px;
+  }
+
+  .server-status {
+    font-size: 7px;
+  }
+
+  .main-menu {
+    top: 50%;
+    left: 7%;
+    width: 48%;
+    transform: translateY(-50%);
+  }
+
+  .title-area {
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 7px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: clamp(27px, 6vh, 42px);
+    letter-spacing: -1px;
+    line-height: .9;
+  }
+
+  .title-line {
+    width: 40px;
+    margin: 8px 0;
+  }
+
+  .description {
+    font-size: 7px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+
+  .menu-buttons {
+    gap: 5px;
+  }
+
+  .menu-button {
+    min-height: 31px;
+    padding: 0 10px;
+    font-size: 9px;
+    gap: 10px;
+  }
+
+  .menu-button span {
+    font-size: 8px;
+  }
+
+  .menu-button b {
+    font-size: 16px;
+  }
+
+  .version {
+    margin-top: 8px;
+    font-size: 6px;
+  }
+
+  .bottom-info {
+    bottom: 9px;
+    right: 3%;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .fullscreen-button {
+    right: 3%;
+    bottom: 32px;
+    padding: 8px 10px;
+    font-size: 8px;
+  }
+
+  .panel {
+    width: min(420px, 75%);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .panel h2 {
+    font-size: 18px;
+    margin-bottom: 9px;
+  }
+
+  .panel p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
