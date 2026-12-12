@@ -301,7 +301,55 @@ window.addEventListener("pointermove", (event) => {
 
 let lastFlicker = 0;
 
+function 
+let gameActive = false;
+let playerYaw = 0;
+let playerPitch = 0;
+let moveForward = 0;
+let moveSide = 0;
+let joystickPointer = null;
+let lookPointer = null;
+let lastLookX = 0;
+let lastLookY = 0;
+let previousFrame = 0;
+const keysDown = new Set();
+
 function animate(time) {
+  requestAnimationFrame(animate);
+
+  const seconds = time * 0.001;
+  const delta = Math.min((time - (previousFrame || time)) / 1000, 0.05);
+  previousFrame = time;
+
+  if (!gameActive) {
+    camera.position.x +=
+      (mouseX - camera.position.x) * 0.025;
+
+    camera.position.y +=
+      (1.7 - mouseY - camera.position.y) * 0.025;
+
+    camera.lookAt(0, 1.7, -10);
+  } else {
+    updatePlayer(delta, seconds);
+  }
+
+  if (time - lastFlicker > 100) {
+    lastFlicker = time;
+
+    lights.forEach((light, index) => {
+      if (Math.random() < 0.035) {
+        light.intensity = 0.2;
+      } else {
+        light.intensity =
+          2.4 + Math.sin(seconds * 2 + index) * 0.3;
+      }
+    });
+  }
+
+  dust.rotation.y = seconds * 0.008;
+  renderer.render(scene, camera);
+}
+(time) {
 
   requestAnimationFrame(animate);
 
