@@ -441,7 +441,27 @@ const panels = {
 
 };
 
-document.querySelectorAll("[data-panel]").forEach(button => {
+document.querySelectorAll("[data-panel]").forEach(  button.addEventListener("click", () => {
+
+    const key = button.dataset.panel;
+
+    if (key === "play") {
+      startGame();
+      return;
+    }
+
+    const content = panels[key];
+
+    if (!content) return;
+
+    panelContent.innerHTML = `
+      <h2>${content.title}</h2>
+      <p>${content.text}</p>
+    `;
+
+    panel.classList.remove("hidden");
+
+  });
 
   button.addEventListener("click", () => {
 
