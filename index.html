@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080909">
+  <title>INFINITE HOSPITAL</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <div id="game-background"></div>
+  <div class="dark-overlay"></div>
+  <div class="scanlines"></div>
+
+  <header class="top-bar">
+    <div class="brand-small">
+      <span class="brand-icon">IH</span>
+      <span>INFINITE HOSPITAL</span>
+    </div>
+
+    <div class="server-status">
+      <span class="status-dot"></span>
+      SERVIDOR EN LÍNEA
+    </div>
+  </header>
+
+  <main class="main-menu">
+
+    <div class="title-area">
+      <div class="subtitle">A MULTIPLAYER HORROR EXPERIENCE</div>
+
+      <h1>
+        INFINITE
+        <span>HOSPITAL</span>
+      </h1>
+
+      <div class="title-line"></div>
+
+      <p class="description">
+        NO TODOS LOS QUE ENTRAN<br>
+        ENCUENTRAN LA SALIDA.
+      </p>
+    </div>
+
+    <nav class="menu-buttons">
+      <button class="menu-button primary" data-panel="play">
+        <span>01</span>
+        JUGAR
+        <b>›</b>
+      </button>
+
+      <button class="menu-button" data-panel="custom">
+        <span>02</span>
+        PERSONALIZAR
+        <b>›</b>
+      </button>
+
+      <button class="menu-button" data-panel="shop">
+        <span>03</span>
+        TIENDA
+        <b>›</b>
+      </button>
+
+      <button class="menu-button" data-panel="profile">
+        <span>04</span>
+        PERFIL
+        <b>›</b>
+      </button>
+    </nav>
+
+    <div class="version">
+      INFINITE HOSPITAL — PRE-ALPHA 0.1
+    </div>
+
+  </main>
+
+  <div class="bottom-info">
+    <span>EXPLORA</span>
+    <span class="info-separator">/</span>
+    <span>SOBREVIVE</span>
+    <span class="info-separator">/</span>
+    <span>ESCAPA</span>
+  </div>
+
+  <div id="panel" class="panel hidden">
+    <button id="close-panel" class="close-button">✕</button>
+    <div id="panel-content"></div>
+  </div>
+
+  <div id="loading-message" class="loading-message">
+    <div class="loading-spinner"></div>
+    <p>PREPARANDO EL HOSPITAL...</p>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+
+</body>
+</html>
